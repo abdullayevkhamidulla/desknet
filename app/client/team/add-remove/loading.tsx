@@ -6,7 +6,7 @@ export default function AddRemoveUsersLoading() {
     <SubpageLayout 
       title="Add / Remove Users" 
       description="Manage team members who have access to this client portal" 
-      icon={UserPlus} 
+      icon={<UserPlus size={20} className="text-teal-600" />} 
       parentHref="/client/team" 
       parentLabel="User Management"
     >

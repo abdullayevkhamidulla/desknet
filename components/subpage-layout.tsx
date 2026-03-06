@@ -8,13 +8,13 @@ import { ChevronRight } from 'lucide-react'
 interface SubpageLayoutProps {
   title: string
   description: string
-  icon: React.ComponentType<{ size?: number; className?: string }>
+  icon: React.ReactNode
   parentHref: string
   parentLabel: string
   children: React.ReactNode
 }
 
-export default function SubpageLayout({ title, description, icon: Icon, parentHref, parentLabel, children }: SubpageLayoutProps) {
+export default function SubpageLayout({ title, description, icon, parentHref, parentLabel, children }: SubpageLayoutProps) {
   const [loading, setLoading] = useState(true)
   const router = useRouter()
 
@@ -48,7 +48,7 @@ export default function SubpageLayout({ title, description, icon: Icon, parentHr
         <div className="mb-8">
           <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2.5">
             <div className="w-10 h-10 rounded-lg bg-teal-50 flex items-center justify-center">
-              <Icon size={20} className="text-teal-600" />
+              {icon}
             </div>
             {title}
           </h1>

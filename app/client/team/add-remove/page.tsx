@@ -23,7 +23,7 @@ export default function AddRemoveUsersPage() {
   )
 
   return (
-    <SubpageLayout title="Add / Remove Users" description="Manage team members who have access to this client portal" icon={UserPlus} parentHref="/client/team" parentLabel="User Management">
+    <SubpageLayout title="Add / Remove Users" description="Manage team members who have access to this client portal" icon={<UserPlus size={20} className="text-teal-600" />} parentHref="/client/team" parentLabel="User Management">
       {/* Action bar */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
         <div className="relative w-full sm:w-72">
