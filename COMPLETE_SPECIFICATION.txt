@@ -1,0 +1,2179 @@
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                   DESKNET COMPLETE WEBSITE SPECIFICATION                      ║
+║              Full Platform Description - Main Site + 3 Portals                ║
+║                          Version 1.0 - February 2026                           ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════
+                              TABLE OF CONTENTS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PLATFORM OVERVIEW
+2. TECHNOLOGY STACK
+3. MAIN PUBLIC WEBSITE
+4. ENGINEER PORTAL
+5. CLIENT PORTAL
+6. ADMIN DASHBOARD
+7. DATABASE SCHEMA
+8. AUTHENTICATION & SECURITY
+9. MULTILINGUAL SYSTEM
+10. API ENDPOINTS
+11. COMPONENT STRUCTURE
+
+═══════════════════════════════════════════════════════════════════════════════
+1. PLATFORM OVERVIEW
+═══════════════════════════════════════════════════════════════════════════════
+
+PROJECT NAME: DeskNet
+DESCRIPTION: Global engineering talent marketplace platform with tiered portals
+
+CORE FUNCTIONS:
+  • Connect companies with vetted software engineers
+  • Provide three distinct portals (Admin, Client, Engineer)
+  • Post and manage job opportunities
+  • Match engineers with client needs
+  • Manage contracts and billing
+
+USER TYPES:
+  1. Admin - Platform administrator (password-protected)
+  2. Engineer - Talent who registers and creates profiles
+  3. Client - Company seeking engineering services
+  4. Public User - Browse main website without login
+
+═══════════════════════════════════════════════════════════════════════════════
+2. TECHNOLOGY STACK
+═══════════════════════════════════════════════════════════════════════════════
+
+FRONTEND:
+  • Next.js 16 (App Router)
+  • React 19 (with hooks)
+  • TypeScript
+  • Tailwind CSS v4
+  • Shadcn/UI Components
+  • SWR (data fetching)
+  • Lucide Icons
+
+BACKEND:
+  • Next.js API Routes
+  • Node.js runtime
+  • Vercel deployment
+
+DATABASE:
+  • Neon PostgreSQL (or Supabase)
+  • Connection pooling
+  • Row Level Security (RLS)
+
+AUTHENTICATION:
+  • Custom session-based auth
+  • bcrypt password hashing
+  • localStorage for client sessions
+  • HTTP-only cookies (production)
+
+INTERNATIONALIZATION (i18n):
+  • Three languages: English, Russian, Uzbek
+  • Context API for language switching
+  • localStorage for preference persistence
+
+═══════════════════════════════════════════════════════════════════════════════
+3. MAIN PUBLIC WEBSITE
+═══════════════════════════════════════════════════════════════════════════════
+
+HOMEPAGE: /
+├── Hero Section
+│   ├── Video background (hero-background.mp4)
+│   ├── Main CTA: "Find Your Next Engineering Team"
+│   ├── Secondary CTA: "Join Our Talent Network"
+│   └── Particle animation effects
+├── Stats Section
+│   ├── Animated counters
+│   ├── Total engineers available
+│   ├── Successful placements
+│   ├── Active opportunities
+│   └── Global reach
+├── Services Overview
+│   ├── Our Services
+│   ├── Why DeskNet
+│   ├── Testimonials
+│   └── Call to action
+└── Footer
+    ├── Navigation links
+    ├── Social media links
+    ├── Newsletter signup
+    └── Language selector
+
+NAVIGATION STRUCTURE:
+├── Public Navbar (components/public-navbar.tsx)
+│   ├── Logo (desk-net-logo.png)
+│   ├── Navigation Links
+│   │   ├── Home
+│   │   ├── About
+│   │   ├── Why DeskNet
+│   │   ├── Services
+│   │   └── News
+│   ├── Auth Buttons
+│   │   ├── Login
+│   │   ├── Register Engineer
+│   │   └── Register Client
+│   └── Language Selector
+│       ├── English
+│       ├── Русский
+│       └── O'zbekcha
+
+MAIN PAGES:
+
+PAGE: /about
+├── Company mission and values
+├── Team introduction
+├── Company history
+├── Global presence map
+├── Team photos
+│   ├── Executive office (executive-office.jpg)
+│   ├── Global operations (global-operations.jpg)
+│   └── Investor meeting (investor-meeting.jpg)
+└── Call to action
+
+PAGE: /why-desknet
+├── Value propositions
+├── Key differentiators
+├── Feature highlights
+├── Success stories
+├── Statistics
+├── Comparison table
+└── CTA sections
+    ├── For engineers
+    └── For clients
+
+PAGE: /services
+├── Service categories
+├── Service descriptions
+├── Pricing information
+├── Service features
+├── FAQs
+└── Contact section
+
+PAGE: /find-engineers
+├── Engineer listing page
+├── Search functionality
+│   ├── Filter by skills
+│   ├── Filter by location
+│   ├── Filter by experience
+│   └── Filter by hourly rate
+├── Engineer cards showing
+│   ├── Profile picture
+│   ├── Name and title
+│   ├── Skills tags
+│   ├── Hourly rate
+│   ├── Brief bio
+│   ├── Experience level
+│   └── View profile link
+├── Pagination
+└── Sidebar filters
+
+PAGE: /jobs
+├── Job listing page
+├── Search and filter
+├── Job cards showing
+│   ├── Job title
+│   ├── Description
+│   ├── Required skills
+│   ├── Budget
+│   ├── Duration
+│   ├── Recruiter name
+│   └── Apply button
+├── Posted by Admin
+└── Pagination
+
+PAGE: /profile/[id]
+├── Engineer public profile
+├── Profile information
+│   ├── Profile picture
+│   ├── Name and title
+│   ├── Bio
+│   ├── Skills
+│   ├── Experience
+│   ├── Education
+│   ├── Languages
+│   ├── Portfolio links
+│   └── Contact info
+├── Ratings and reviews
+├── Similar profiles
+└── Contact/hire buttons
+
+PAGE: /login
+├── Dual role selection
+│   ├── Engineer login
+│   │   ├── Email input
+│   │   ├── Password input
+│   │   ├── "Forgot password" link
+│   │   └── Sign in button
+│   │
+│   └── Admin login
+│       ├── Password input (for password: desknet2026)
+│       ├── Show/hide password toggle
+│       └── Sign in button
+├── Register links
+│   ├── Register as engineer link
+│   └── Register as client link
+└── Background image (login-bg.jpg)
+
+PAGE: /register
+├── Engineer registration form
+├── Form fields
+│   ├── First name
+│   ├── Last name
+│   ├── Email
+│   ├── Password
+│   ├── Confirm password
+│   ├── Country selector
+│   ├── City selector (auto-populate from country)
+│   ├── Title/role
+│   ├── Skills (comma-separated or tags)
+│   ├── Years of experience
+│   ├── Bio/summary
+│   ├── Profile picture upload
+│   ├── CV upload
+│   ├── LinkedIn username (optional)
+│   ├── Portfolio link (optional)
+│   └── Languages spoken
+├── Validation
+│   ├── Email format validation
+│   ├── Password strength indicator
+│   ├── Required field validation
+│   └── Real-time feedback
+├── Terms of service checkbox
+├── Register button
+├── Already have account link
+└── Success redirect to /register-success
+
+PAGE: /register-success
+├── Success message
+├── Next steps
+├── Profile setup guide
+├── Navigation options
+│   ├── Go to dashboard
+│   ├── Edit profile
+│   └── Return to home
+
+PAGE: /register-client
+├── Client company registration
+├── Form fields
+│   ├── Company name
+│   ├── Industry
+│   ├── Company size
+│   ├── Email
+│   ├── Password
+│   ├── Contact person name
+│   ├── Phone number
+│   ├── Country
+│   ├── City
+│   ├── Company website
+│   ├── Company logo upload
+│   ├── Company description
+│   └── Terms agreement
+├── Validation
+└── Submit button
+
+═══════════════════════════════════════════════════════════════════════════════
+4. ENGINEER PORTAL (DASHBOARD)
+═══════════════════════════════════════════════════════════════════════════════
+
+PORTAL URL: /app (private, requires engineer login)
+
+NAVIGATION:
+Engineer Navbar (components/auth-navbar.tsx)
+├── DeskNet Logo
+├── Portal name: "ENGINEER PORTAL"
+├── Main navigation
+│   ├── Dashboard
+│   ├── Find Jobs
+│   ├── My Profile
+│   ├── Messages
+│   └── More options
+├── Profile dropdown
+│   ├── View profile
+│   ├── Edit profile
+│   ├── Account settings
+│   └── Logout
+├── Notifications bell
+└── Language selector
+
+Engineer Sidebar (components/engineer-sidebar.tsx)
+├── Portal header
+├── Main sections
+│   ├── Dashboard
+│   ├── Find Jobs
+│   ├── My Applications
+│   ├── My Messages
+│   ├── My Profile
+│   └── Settings
+├── Language selector (visible buttons)
+└── Logout button
+
+MAIN PORTAL PAGES:
+
+PAGE: /app/dashboard
+├── Dashboard overview
+├── Cards section
+│   ├── Profile completion status
+│   │   ├── Percentage filled
+│   │   ├── Missing fields list
+│   │   └── Quick actions to complete
+│   ├── Active opportunities count
+│   ├── Messages count
+│   ├── Saved jobs count
+│   └── View profile count
+├── Quick actions
+│   ├── Update profile
+│   ├── Search jobs
+│   ├── View messages
+│   └── Edit CV
+├── Recent activity
+│   ├── Last profile views
+│   ├── Recent job matches
+│   ├── Unread messages
+│   └── Saved jobs
+└── Recommended jobs
+    ├── Based on skills
+    ├── Job cards
+    └── Apply buttons
+
+PAGE: /app/jobs
+├── Job search and browsing
+├── Search functionality
+│   ├── Keyword search
+│   ├── Filter by skills
+│   ├── Filter by location
+│   ├── Filter by budget
+│   ├── Filter by duration
+│   └── Filter by status
+├── Job listing
+│   ├── Job cards with
+│   │   ├── Title
+│   │   ├── Company/recruiter
+│   │   ├── Description preview
+│   │   ├── Required skills
+│   │   ├── Budget
+│   │   ├── Duration
+│   │   ├── Match percentage
+│   │   └── Apply button
+│   └── Save job button
+├── Pagination
+└── Sorting options
+
+PAGE: /app/profile (public view of engineer's own profile)
+├── Profile information
+├── Edit button to go to /app/profile/edit
+├── Profile sections
+│   ├── Header with picture and name
+│   ├── Title and skills
+│   ├── Bio/summary
+│   ├── Experience section
+│   ├── Education section
+│   ├── Languages
+│   ├── Portfolio/projects
+│   └── Contact information
+├── View count
+├── Profile completeness bar
+└── Action buttons
+    ├── Edit profile
+    └── Download CV
+
+PAGE: /app/profile/edit
+├── Full profile editing form
+├── Form sections
+│   ├── Personal information
+│   │   ├── First name
+│   │   ├── Last name
+│   │   ├── Email
+│   │   ├── Phone number
+│   │   ├── Country/city
+│   │   └── Date of birth
+│   ├── Professional information
+│   │   ├── Job title
+│   │   ├── Summary/bio
+│   │   ├── Skills (multi-select)
+│   │   ├── Years of experience
+│   │   └── Hourly rate
+│   ├── Media
+│   │   ├── Profile picture upload
+│   │   ├── CV upload
+│   │   └── Portfolio links
+│   ├── Education
+│   │   ├── School/university
+│   │   ├── Degree
+│   │   └── Graduation year
+│   ├── Languages
+│   │   ├── Language selector
+│   │   └── Proficiency level
+│   └── Social links
+│       ├── LinkedIn
+│       ├── GitHub
+│       └── Portfolio website
+├── Save button
+├── Cancel button
+└── Delete account option
+
+PAGE: /app/messages
+├── Messaging interface
+├── Conversation list
+│   ├── Search conversations
+│   ├── Conversation items showing
+│   │   ├── Profile picture
+│   │   ├── Name
+│   │   ├── Last message preview
+│   │   ├── Timestamp
+│   │   └── Unread indicator
+│   └── New message button
+├── Message thread
+│   ├── Recipient information
+│   ├── Message history
+│   │   ├── Timestamped messages
+│   │   ├── Read receipts
+│   │   └── Sender identification
+│   ├── Message input box
+│   ├── Attachment option
+│   ├── Send button
+│   └── Typing indicator
+└── Responsive layout
+
+PAGE: /app/account-settings
+├── Account management
+├── Sections
+│   ├── Password change
+│   │   ├── Current password
+│   │   ├── New password
+│   │   ├── Confirm password
+│   │   └── Save button
+│   ├── Email preferences
+│   │   ├── Job recommendations
+│   │   ├── Messages
+│   │   ├── News updates
+│   │   └── Save button
+│   ├── Privacy settings
+│   │   ├── Profile visibility
+│   │   ├── Show hourly rate
+│   │   ├── Show CV
+│   │   └── Save button
+│   ├── Notification settings
+│   │   ├── Email notifications
+│   │   ├── Push notifications
+│   │   └── Save button
+│   └── Danger zone
+│       ├── Deactivate account
+│       ├── Delete account
+│       ├── Export data
+│       └── Confirmation dialogs
+
+═══════════════════════════════════════════════════════════════════════════════
+5. CLIENT PORTAL (COMPANY DASHBOARD)
+═══════════════════════════════════════════════════════════════════════════════
+
+PORTAL URL: /client (private, requires client login)
+
+NAVIGATION:
+Client Navbar (components/client-navbar.tsx)
+├── DeskNet Logo
+├── Portal name: "CLIENT PORTAL"
+├── Main navigation
+│   ├── Dashboard
+│   ├── My Tickets
+│   ├── Opportunities
+│   ├── Messages
+│   └── More options
+├── Profile dropdown
+│   ├── Company profile
+│   ├── Account settings
+│   └── Logout
+├── Notifications bell
+└── Language selector
+
+Client Sidebar (components/client-sidebar.tsx)
+├── Portal header
+├── Main sections
+│   ├── Dashboard
+│   │   ├── Quick actions
+│   │   ├── New opportunity
+│   │   ├── Active tickets
+│   │   ├── Awaiting action
+│   │   ├── Recent updates
+│   │   ├── Account status
+│   │   └── Coordinator view
+│   ├── My Tickets
+│   │   ├── Ticket list
+│   │   ├── Filters
+│   │   ├── Comments
+│   │   ├── Timeline
+│   │   ├── Engineer assignment
+│   │   ├── Quotation view
+│   │   └── Completion status
+│   ├── Opportunities
+│   │   ├── FTE positions
+│   │   ├── Contract work
+│   │   ├── Projects
+│   │   ├── Dispatch
+│   │   ├── MSP services
+│   │   ├── Commercial terms
+│   │   └── Status tracking
+│   ├── Services & Rates
+│   │   ├── Services catalog
+│   │   ├── Engagement models
+│   │   ├── Rate guidelines
+│   │   ├── Commercial notes
+│   │   ├── Country coverage
+│   │   └── Pricing info
+│   ├── Company Profile
+│   │   ├── Company details
+│   │   ├── Billing information
+│   │   ├── Countries/regions
+│   │   ├── Industry info
+│   │   ├── Account status
+│   │   └── Terms & conditions
+│   ├── User Management
+│   │   ├── Team members
+│   │   ├── Access control
+│   │   ├── Roles & permissions
+│   │   ├── Add/remove users
+│   │   └── Activity logs
+│   ├── Billing
+│   │   ├── Invoices
+│   │   ├── Invoice status
+│   │   ├── Approvals
+│   │   ├── History
+│   │   ├── Advice/notes
+│   │   └── Payment methods
+│   ├── Help & Support
+│   │   ├── Knowledge base
+│   │   ├── How it works
+│   │   ├── FAQs
+│   │   ├── Portal guidelines
+│   │   ├── System status
+│   │   ├── Contact support
+│   │   └── Send feedback
+│   ├── Log Ticket
+│   │   ├── New ticket
+│   │   ├── Draft tickets
+│   │   └── Templates
+│   ├── Team
+│   │   ├── Team members
+│   │   └── Access management
+│   ├── Messages
+│   │   └── Messaging interface
+│   └── Settings
+├── Language selector (visible buttons)
+└── Logout button
+
+MAIN CLIENT PORTAL PAGES:
+
+PAGE: /client/dashboard
+├── Dashboard overview
+├── Statistics cards
+│   ├── Total tickets submitted
+│   ├── Active ongoing work
+│   ├── Awaiting company action
+│   ├── Recent updates
+│   └── Account status
+├── Quick actions section
+│   ├── New opportunity
+│   ├── Log ticket
+│   ├── View invoices
+│   ├── Send message
+│   └── View team
+├── Active tickets widget
+│   ├── List of current tickets
+│   ├── Status indicators
+│   └── Engineer assigned
+├── Awaiting action widget
+│   ├── Pending approvals
+│   ├── Reviews needed
+│   ├── Quotations to approve
+│   └── Action buttons
+├── Recent updates widget
+│   ├── Recent activity feed
+│   ├── Comments on tickets
+│   ├── Status changes
+│   └── New assignments
+├── Account status widget
+│   ├── Account health
+│   ├── Billing status
+│   ├── Contact information
+│   └── Edit button
+└── Coordinator view (for coordinators)
+    ├── Department overview
+    ├── Team assignments
+    └── Department metrics
+
+PAGE: /client/my-tickets
+├── Ticket management interface
+├── Ticket list view
+│   ├── Filter options
+│   │   ├── By status
+│   │   ├── By engineer
+│   │   ├── By date
+│   │   ├── By priority
+│   │   └── Custom filters
+│   ├── Ticket cards showing
+│   │   ├── Ticket ID
+│   │   ├── Title
+│   │   ├── Description preview
+│   │   ├── Status
+│   │   ├── Assigned engineer
+│   │   ├── Created date
+│   │   ├── Updated date
+│   │   └── View button
+│   └── Pagination
+├── Ticket detail pages (individual routes)
+│   ├── /client/my-tickets/ticket-list
+│   ├── /client/my-tickets/filters
+│   ├── /client/my-tickets/comments
+│   │   ├── Comment thread
+│   │   ├── Add comment
+│   │   ├── Edit comment
+│   │   └── Delete comment
+│   ├── /client/my-tickets/timeline
+│   │   ├── Activity timeline
+│   │   ├── Status changes
+│   │   ├── Assignments
+│   │   └── Comments
+│   ├── /client/my-tickets/engineer
+│   │   ├── Engineer information
+│   │   ├── Contact details
+│   │   ├── Availability
+│   │   └── Skills
+│   ├── /client/my-tickets/quotation
+│   │   ├── Quotation details
+│   │   ├── Cost breakdown
+│   │   ├── Timeline
+│   │   ├── Approve/reject
+│   │   └── Feedback
+│   └── /client/my-tickets/completion
+│       ├── Completion status
+│       ├── Deliverables list
+│       ├── Final review
+│       ├── Approval options
+│       └── Feedback form
+└── Create new ticket button
+
+PAGE: /client/log-ticket
+├── Ticket creation form
+├── Form sections
+│   ├── Ticket type selector
+│   │   ├── Bug report
+│   │   ├── Feature request
+│   │   ├── Support request
+│   │   └── Other
+│   ├── Ticket information
+│   │   ├── Title
+│   │   ├── Description (markdown supported)
+│   │   ├── Priority level
+│   │   ├── Category
+│   │   └── Attachments
+│   ├── Project/service selection
+│   ├── Engineer preference (optional)
+│   ├── Timeline requirement
+│   ├── Budget (if applicable)
+│   └── Additional notes
+├── Templates tab (/client/log-ticket/templates)
+│   ├── Ticket templates
+│   ├── Template selection
+│   └── Pre-fill form
+├── Drafts tab (/client/log-ticket/drafts)
+│   ├── Saved draft tickets
+│   ├── Resume draft option
+│   └── Delete draft option
+├── Submit button
+├── Save as draft button
+└── Cancel button
+
+PAGE: /client/opportunities
+├── Opportunity management
+├── Opportunity types
+│   ├── /client/opportunities/fte
+│   │   ├── Full-time employee positions
+│   │   ├── Job descriptions
+│   │   ├── Salary ranges
+│   │   ├── Benefits
+│   │   └── Post new FTE
+│   ├── /client/opportunities/contract
+│   │   ├── Contract work opportunities
+│   │   ├── Contract duration
+│   │   ├── Budget
+│   │   ├── Requirements
+│   │   └── Post new contract
+│   ├── /client/opportunities/project
+│   │   ├── Project-based work
+│   │   ├── Project scope
+│   │   ├── Timeline
+│   │   ├── Deliverables
+│   │   └── Post new project
+│   ├── /client/opportunities/dispatch
+│   │   ├── Dispatch requests
+│   │   ├── Urgent work
+│   │   ├── Quick assignments
+│   │   └── Submit dispatch
+│   ├── /client/opportunities/msp
+│   │   ├── Managed service provider needs
+│   │   ├── Ongoing support
+│   │   ├── Monthly retainer
+│   │   └── Set up MSP
+│   ├── /client/opportunities/commercial
+│   │   ├── Commercial terms
+│   │   ├── Rates negotiation
+│   │   ├── Volume discounts
+│   │   └── Custom pricing
+│   └── /client/opportunities/status
+│       ├── Opportunity status
+│       ├── Application tracking
+│       ├── Candidate pipeline
+│       └── Offers sent
+└── Overall opportunities overview
+    ├── Active count
+    ├── Recent submissions
+    ├── Status summary
+    └── Create new button
+
+PAGE: /client/services-rates
+├── Services and pricing information
+├── /client/services-rates/services-catalog
+│   ├── Available services
+│   ├── Service descriptions
+│   ├── Service details
+│   ├── Requirements
+│   └── Request service
+├── /client/services-rates/engagement-models
+│   ├── FTE model
+│   ├── Contract model
+│   ├── Project-based model
+│   ├── MSP model
+│   ├── Model comparison
+│   └── Select model
+├── /client/services-rates/rate-guidelines
+│   ├── Rate structures
+│   ├── Skill-based rates
+│   ├── Experience levels
+│   ├── Location-based rates
+│   ├── Volume discounts
+│   └── Negotiation options
+├── /client/services-rates/commercial-notes
+│   ├── Terms and conditions
+│   ├── Billing information
+│   ├── Payment terms
+│   ├── SLAs
+│   └── Special arrangements
+├── /client/services-rates/country-coverage
+│   ├── Supported countries
+│   ├── Regional offices
+│   ├── Time zone coverage
+│   ├── Local expertise
+│   └── Regional rates
+└── Overall pricing information
+    ├── Rate summary
+    ├── Calculate estimate
+    └── Contact sales
+
+PAGE: /client/company-profile
+├── Company information management
+├── /client/company-profile/details
+│   ├── Company name
+│   ├── Industry
+│   ├── Company size
+│   ├── Website
+│   ├── Logo
+│   ├── Description
+│   ├── Founded date
+│   ├── Main contact
+│   └── Save button
+├── /client/company-profile/billing-info
+│   ├── Billing contact
+│   ├── Billing address
+│   ├── Tax ID
+│   ├── Payment method
+│   ├── Invoice preferences
+│   ├── Billing email
+│   └── Save button
+├── /client/company-profile/countries
+│   ├── Operating countries
+│   ├── Primary market
+│   ├── Regional offices
+│   ├── Add country
+│   ├── Remove country
+│   └── Save button
+├── /client/company-profile/industry
+│   ├── Primary industry
+│   ├── Secondary industries
+│   ├── Company focus areas
+│   ├── Technology stack used
+│   └── Save button
+├── /client/company-profile/account-status
+│   ├── Account status
+│   ├── Account health
+│   ├── Billing status
+│   ├── Support tier
+│   ├── Account manager
+│   └── Contact support
+├── /client/company-profile/terms
+│   ├── Agreed terms
+│   ├── SLAs
+│   ├── Contract terms
+│   ├── Special arrangements
+│   ├── View full terms
+│   └── Download terms
+└── Summary view
+    ├── Quick overview
+    ├── Edit buttons
+    └── Account status
+
+PAGE: /client/user-management
+├── Team and user management
+├── /client/user-management/page (overview)
+│   ├── Team members list
+│   ├── Total users count
+│   ├── Active users
+│   ├── Add user button
+│   └── Search bar
+├── /client/user-management/add-remove
+│   ├── Add new user form
+│   │   ├── First name
+│   │   ├── Last name
+│   │   ├── Email
+│   │   ├── Role selector
+│   │   ├── Send invite button
+│   │   └── Success message
+│   ├── Remove user interface
+│   │   ├── User list
+│   │   ├── Select users
+│   │   ├── Remove button
+│   │   └── Confirmation
+│   └── Invite status
+├── /client/user-management/roles
+│   ├── Role definitions
+│   ├── Administrator
+│   ├── Manager
+│   ├── Coordinator
+│   ├── Viewer
+│   ├── Assign role
+│   ├── Role permissions
+│   └── Save button
+├── /client/user-management/access-control
+│   ├── Access permissions
+│   ├── By module
+│   ├── By feature
+│   ├── Custom permissions
+│   ├── Apply to user
+│   └── Save button
+├── /client/user-management/activity-logs
+│   ├── User activity history
+│   ├── Login history
+│   ├── Action history
+│   ├── Changes made
+│   ├── Timestamp
+│   ├── Filter by user
+│   ├── Filter by date
+│   └── Export logs
+└── Summary view
+    ├── Active members count
+    ├── Pending invites
+    ├── Recently added
+    └── Quick actions
+
+PAGE: /client/billing
+├── Billing management
+├── /client/billing/page (overview)
+│   ├── Account balance
+│   ├── Outstanding invoices
+│   ├── Monthly spend
+│   ├── Payment status
+│   ├── Quick actions
+│   └── View detailed billing
+├── /client/billing/invoices
+│   ├── Invoice list
+│   ├── Invoice details
+│   ├── Date range filters
+│   ├── Status filters
+│   ├── Download invoice
+│   ├── Email invoice
+│   └── Payment status
+├── /client/billing/invoice-status
+│   ├── Invoice tracking
+│   ├── Current status
+│   ├── Payment history
+│   ├── Due dates
+│   ├── Overdue warnings
+│   └── Payment button
+├── /client/billing/approvals
+│   ├── Approval queue
+│   ├── Items pending approval
+│   ├── Review details
+│   ├── Approve button
+│   ├── Reject button
+│   ├── Comment option
+│   └── Notify requester
+├── /client/billing/history
+│   ├── Billing history
+│   ├── Transaction list
+│   ├── Charges breakdown
+│   ├── Credits applied
+│   ├── Export history
+│   └── Date filters
+├── /client/billing/advice
+│   ├── Billing guidance
+│   ├── FAQ
+│   ├── Payment methods
+│   ├── Tax information
+│   ├── Contact billing
+│   └── Support docs
+└── Billing dashboard
+    ├── Amount due
+    ├── Due date
+    ├── Make payment button
+    └── View details
+
+PAGE: /client/help-support
+├── Help and support center
+├── /client/help-support/page (overview)
+│   ├── Support categories
+│   ├── Quick links
+│   ├── Contact options
+│   ├── Knowledge base
+│   └── Status page
+├── /client/help-support/knowledge-base
+│   ├── Searchable knowledge base
+│   ├── Article categories
+│   ├── Featured articles
+│   ├── Search functionality
+│   ├── Rating articles
+│   └── Related articles
+├── /client/help-support/how-it-works
+│   ├── Platform tutorial
+│   ├── Step-by-step guides
+│   ├── Video tutorials
+│   ├── Getting started
+│   ├── Best practices
+│   └── FAQ
+├── /client/help-support/faqs
+│   ├── Frequently asked questions
+│   ├── Expandable Q&A
+│   ├── Search FAQ
+│   ├── By category
+│   ├── Rate helpfulness
+│   └── Submit new question
+├── /client/help-support/portal-guidelines
+│   ├── Portal usage guidelines
+│   ├── Best practices
+│   ├── Feature explanations
+│   ├── Workflows
+│   └── Tips and tricks
+├── /client/help-support/system-status
+│   ├── System status page
+│   ├── Current status
+│   ├── Service incidents
+│   ├── Maintenance schedule
+│   ├── Status history
+│   └── Subscribe for updates
+├── /client/help-support/contact
+│   ├── Support contact form
+│   ├── Contact information
+│   ├── Support email
+│   ├── Support phone
+│   ├── Chat option
+│   ├── Submit ticket
+│   └── Response time info
+└── /client/help-support/feedback
+    ├── Feedback form
+    ├── Feedback categories
+    ├── Bug report
+    ├── Feature suggestion
+    ├── General feedback
+    ├── Rating
+    ├── Submit feedback
+    └── Thank you message
+
+PAGE: /client/messages
+├── Messaging interface (shared with engineers)
+├── Conversation list
+│   ├── All conversations
+│   ├── Search conversations
+│   ├── Filter by person
+│   ├── Filter by date
+│   ├── Sort options
+│   └── New message button
+├── Message thread
+│   ├── Recipient information
+│   ├── Message history
+│   ├── Timestamps
+│   ├── Read receipts
+│   ├── Typing indicator
+│   ├── Attachment display
+│   ├── Message input
+│   ├── Attachment upload
+│   ├── Send button
+│   └── Emoji support
+└── Responsive design
+
+═══════════════════════════════════════════════════════════════════════════════
+6. ADMIN DASHBOARD
+═══════════════════════════════════════════════════════════════════════════════
+
+PORTAL URL: /admin (private, requires admin password: desknet2026)
+
+AUTHENTICATION:
+  • Special admin-only login page
+  • Password protected: 'desknet2026'
+  • Role: 'admin'
+  • Cannot be created through normal registration
+
+NAVIGATION:
+Admin Navbar (components/admin-navbar.tsx)
+├── Logo
+├── Portal name: "ADMIN DASHBOARD"
+├── Navigation sections
+│   ├── Dashboard
+│   ├── Engineers Management
+│   ├── Content Management
+│   │   ├── Post Jobs
+│   │   ├── View News
+│   │   └── Client Jobs
+│   ├── Customers
+│   ├── Tickets
+│   ├── Quotations
+│   ├── Billing
+│   ├── Reports
+│   ├── Settings
+│   └── More options
+├── Notifications
+└── Logout button
+
+Admin Sidebar (components/admin-sidebar.tsx)
+├── Portal header
+├── Dashboard section
+│   └── Admin Dashboard
+├── Management sections
+│   ├── Engineers
+│   ├── Customers
+│   ├── Jobs
+│   ├── Tickets
+│   ├── Quotations
+│   ├── Billing
+│   ├── Reports
+│   ├── Settings
+│   └── Logs
+├── Content section
+│   ├── Post Job
+│   ├── View News
+│   ├── Client Jobs
+│   ├── Messages
+│   └── Completed Jobs
+├── Language selector
+└── Logout button
+
+MAIN ADMIN PAGES:
+
+PAGE: /admin/dashboard
+├── Admin dashboard overview
+├── Statistics cards
+│   ├── Total engineers registered
+│   ├── CVs uploaded count
+│   ├── Profiles complete count
+│   ├── Total clients
+│   ├── Active jobs posted
+│   ├── Total opportunities
+│   ├── Pending tickets
+│   ├── Monthly revenue
+│   └── System health
+├── Search and filter bar
+│   ├── Search by name
+│   ├── Search by email
+│   ├── Search by country
+│   └── Search by skills
+├── Users table
+│   ├── Profile picture
+│   ├── Name
+│   ├── Email
+│   ├── Country
+│   ├── Title/role
+│   ├── Profile status
+│   ├── Registration date
+│   ├── Download CV button
+│   ├── View profile button
+│   ├── Edit button
+│   └── Delete button
+├── Bulk actions
+│   ├── Select multiple
+│   ├── Bulk delete
+│   ├── Bulk export
+│   └── Bulk email
+├── Refresh button
+├── Export data button
+└── Pagination
+
+PAGE: /admin/engineers
+├── Engineers management
+├── Similar to dashboard but more detailed
+├── Engineer list with
+│   ├── Advanced filters
+│   ├── Skill-based search
+│   ├── Experience level filter
+│   ├── Location filter
+│   ├── Availability filter
+│   ├── Rating filter
+│   └── Status filter
+├── Bulk operations
+└── View individual engineer details
+
+PAGE: /admin/engineers/[id]
+├── Individual engineer profile
+├── Profile information
+│   ├── Full details
+│   ├── Contact information
+│   ├── Skills and experience
+│   ├── Ratings and reviews
+│   ├── Work history
+│   ├── Availability
+│   ├── Certifications
+│   └── Portfolio
+├── Account management
+│   ├── Verify/unverify
+│   ├── Suspend account
+│   ├── Send message
+│   ├── Edit notes
+│   ├── View activity
+│   └── Delete account
+
+PAGE: /admin/customers
+├── Client management
+├── Customer list
+│   ├── Company name
+│   ├── Contact person
+│   ├── Email
+│   ├── Phone
+│   ├── Country
+│   ├── Industry
+│   ├── Company size
+│   ├── Account status
+│   ├── Spending
+│   ├── Join date
+│   └── Action buttons
+├── Filters
+│   ├── By industry
+│   ├── By country
+│   ├── By status
+│   ├── By spending
+│   └── By date range
+└── Bulk operations
+
+PAGE: /admin/jobs
+├── Job postings management
+├── (Note: Main job posting is in /admin/post-job)
+├── View all jobs posted
+├── Job list showing
+│   ├── Job title
+│   ├── Company
+│   ├── Posted date
+│   ├── Status
+│   ├── Applications count
+│   ├── Budget
+│   ├── Skills required
+│   ├── Edit button
+│   └── Delete button
+├── Filters
+│   ├── By status
+│   ├── By date
+│   ├── By budget range
+│   └── By skills
+└── Statistics
+
+PAGE: /admin/post-job
+├── Create job postings
+├── Create news articles
+├── Tab selector: Post a Job / Post News
+├── Post a Job tab
+│   ├── Image uploader
+│   │   ├── Upload image
+│   │   ├── Crop image
+│   │   ├── Preview image
+│   │   └── Remove image
+│   ├── Job details form
+│   │   ├── Job title input
+│   │   ├── Description textarea
+│   │   ├── Required skills (comma-separated)
+│   │   ├── Budget input
+│   │   ├── Budget type selector (fixed/hourly)
+│   │   └── Duration selector
+│   │       ├── 1-2 weeks
+│   │       ├── 1-3 months
+│   │       ├── 3-6 months
+│   │       ├── 6+ months
+│   │       └── Ongoing
+│   ├── Post button
+│   ├── Save draft button
+│   ├── Preview button
+│   └── Success notification
+├── Post News tab
+│   ├── Image uploader
+│   ├── Article details form
+│   │   ├── Title input
+│   │   ├── Excerpt textarea
+│   │   ├── Content editor (markdown)
+│   │   └── Category selector
+│   │       ├── Company
+│   │       ├── Industry
+│   │       ├── Technology
+│   │       ├── Update
+│   │       └── Announcement
+│   ├── Schedule option (for future publishing)
+│   ├── Post button
+│   ├── Save draft button
+│   ├── Preview button
+│   └── Success notification
+└── Form validation
+
+PAGE: /admin/tickets
+├── Ticket management
+├── All submitted tickets
+├── Ticket list showing
+│   ├── Ticket ID
+│   ├── Title
+│   ├── Client name
+│   ├── Status
+│   ├── Priority
+│   ├── Assigned engineer
+│   ├── Created date
+│   ├── Updated date
+│   ├── View button
+│   └── Action buttons
+├── Filters
+│   ├── By status
+│   ├── By priority
+│   ├── By client
+│   ├── By engineer
+│   └── By date range
+├── Sort options
+└── Bulk operations
+
+PAGE: /admin/quotations
+├── Quotation management
+├── All quotations view
+├── Quotation list showing
+│   ├── Quotation ID
+│   ├── For ticket/opportunity
+│   ├── Client name
+│   ├── Amount
+│   ├── Status
+│   ├── Created date
+│   ├── Expires date
+│   ├── View button
+│   └── Action buttons
+├── Filters
+│   ├── By status (pending/approved/rejected)
+│   ├── By client
+│   ├── By date range
+│   └── By amount range
+└── Analytics
+
+PAGE: /admin/onsite-jobs
+├── On-site job opportunities
+├── Similar to jobs page
+├── Specialized for on-site/field work
+└── Specific to location-based roles
+
+PAGE: /admin/completed-jobs
+├── Historical completed jobs
+├── Completed job list showing
+│   ├── Job title
+│   ├── Client
+│   ├── Engineer(s)
+│   ├── Completion date
+│   ├── Amount paid
+│   ├── Rating
+│   └── View details
+├── Statistics
+├── Filters
+└── Export data
+
+PAGE: /admin/billing
+├── Billing and payments
+├── Payment list
+│   ├── Transaction ID
+│   ├── Client name
+│   ├── Amount
+│   ├── Date
+│   ├── Status
+│   ├── Description
+│   └── View details
+├── Revenue analytics
+│   ├── Total revenue
+│   ├── Monthly revenue
+│   ├── By client
+│   ├── By service type
+│   └── Trends
+├── Invoices
+├── Payments received
+├── Disputes
+└── Export data
+
+PAGE: /admin/reports
+├── System reports
+├── Report types
+│   ├── Engineer activity
+│   ├── Client activity
+│   ├── Job performance
+│   ├── Revenue reports
+│   ├── User growth
+│   ├── Platform metrics
+│   └── Custom reports
+├── Date range selector
+├── Generate report button
+├── Export options
+│   ├── PDF
+│   ├── CSV
+│   ├── Excel
+│   └── Google Sheets
+└── View historical reports
+
+PAGE: /admin/settings
+├── Admin settings
+├── General settings
+│   ├── Platform name
+│   ├── Logo
+│   ├── Admin email
+│   ├── Support email
+│   └── Save button
+├── Email templates
+│   ├── Welcome email
+│   ├── Notification emails
+│   ├── Edit templates
+│   └── Test send
+├── System settings
+│   ├── Maintenance mode
+│   ├── Feature flags
+│   ├── Rate limiting
+│   └── Cache settings
+├── Security settings
+│   ├── Password policy
+│   ├── Two-factor authentication
+│   ├── Session timeout
+│   └── IP whitelist
+└── Backup and restore
+
+PAGE: /admin/messages
+├── Admin messaging system
+├── Similar to user messages
+├── Send messages to users
+├── Broadcast messages
+├── Message templates
+└── Send emails
+
+PAGE: /admin/client-jobs
+├── Jobs posted by clients
+├── Similar to admin jobs
+├── Client job listings
+└── Management tools
+
+═══════════════════════════════════════════════════════════════════════════════
+7. DATABASE SCHEMA
+═══════════════════════════════════════════════════════════════════════════════
+
+DATABASE: Neon PostgreSQL or Supabase
+
+TABLES:
+
+TABLE: users
+├── id (UUID, primary key)
+├── email (VARCHAR, unique)
+├── password_hash (VARCHAR, hashed with bcrypt)
+├── first_name (VARCHAR)
+├── last_name (VARCHAR)
+├── role (ENUM: 'engineer', 'client', 'admin')
+├── country (VARCHAR)
+├── city (VARCHAR)
+├── phone (VARCHAR, nullable)
+├── profile_picture (TEXT, nullable - base64 or URL)
+├── bio (TEXT, nullable)
+├── title (VARCHAR, nullable)
+├── hourly_rate (DECIMAL, nullable)
+├── experience_years (INTEGER, nullable)
+├── created_at (TIMESTAMP)
+├── updated_at (TIMESTAMP)
+├── is_verified (BOOLEAN, default false)
+├── is_active (BOOLEAN, default true)
+└── last_login (TIMESTAMP, nullable)
+
+TABLE: engineer_profiles (extends users)
+├── id (UUID, primary key, FK to users.id)
+├── cv_file (TEXT, nullable - base64 or file path)
+├── skills (JSON array of strings)
+├── languages (JSON array with language and proficiency)
+├── education (JSON array with degree info)
+├── certifications (JSON array)
+├── work_experience (JSON array)
+├── linkedin_url (VARCHAR, nullable)
+├── github_url (VARCHAR, nullable)
+├── portfolio_url (VARCHAR, nullable)
+├── availability (ENUM: 'available', 'part-time', 'unavailable')
+├── rating (DECIMAL, nullable)
+├── total_reviews (INTEGER, default 0)
+├── profile_views (INTEGER, default 0)
+├── profile_completed_percentage (INTEGER, default 0)
+└── import_method (VARCHAR, nullable - 'manual', 'resume', 'linkedin')
+
+TABLE: client_profiles (extends users)
+├── id (UUID, primary key, FK to users.id)
+├── company_name (VARCHAR)
+├── company_logo (TEXT, nullable - base64 or URL)
+├── industry (VARCHAR)
+├── company_size (ENUM: 'small', 'medium', 'large', 'enterprise')
+├── company_website (VARCHAR, nullable)
+├── company_description (TEXT, nullable)
+├── founded_year (INTEGER, nullable)
+├── tax_id (VARCHAR, nullable)
+├── billing_address (TEXT, nullable)
+├── billing_contact (VARCHAR, nullable)
+├── primary_contact (VARCHAR)
+├── support_email (VARCHAR)
+├── support_phone (VARCHAR, nullable)
+├── account_status (ENUM: 'active', 'suspended', 'inactive')
+├── support_tier (ENUM: 'free', 'basic', 'premium', 'enterprise')
+└── account_manager_id (UUID, nullable, FK to users.id)
+
+TABLE: jobs
+├── id (UUID, primary key)
+├── recruiter_id (UUID, FK to users.id - admin or client)
+├── title (VARCHAR)
+├── description (TEXT)
+├── skills_required (JSON array)
+├── budget (DECIMAL, nullable)
+├── budget_type (ENUM: 'fixed', 'hourly', 'range')
+├── duration (VARCHAR)
+├── status (ENUM: 'active', 'closed', 'filled')
+├── job_type (ENUM: 'full-time', 'contract', 'project', 'dispatch', 'msp')
+├── location (VARCHAR, nullable)
+├── remote_allowed (BOOLEAN)
+├── experience_level (VARCHAR)
+├── job_image (TEXT, nullable - base64 or URL)
+├── created_at (TIMESTAMP)
+├── updated_at (TIMESTAMP)
+├── expires_at (TIMESTAMP, nullable)
+└── posted_by (VARCHAR) - 'admin' or 'client'
+
+TABLE: job_applications
+├── id (UUID, primary key)
+├── job_id (UUID, FK to jobs.id)
+├── engineer_id (UUID, FK to users.id)
+├── application_date (TIMESTAMP)
+├── status (ENUM: 'pending', 'reviewing', 'accepted', 'rejected')
+├── cover_letter (TEXT, nullable)
+├── proposed_rate (DECIMAL, nullable)
+├── availability_date (DATE, nullable)
+└── rejection_reason (TEXT, nullable)
+
+TABLE: tickets
+├── id (UUID, primary key)
+├── ticket_number (VARCHAR, unique)
+├── client_id (UUID, FK to users.id)
+├── title (VARCHAR)
+├── description (TEXT)
+├── type (ENUM: 'bug', 'feature', 'support', 'other')
+├── priority (ENUM: 'low', 'medium', 'high', 'urgent')
+├── status (ENUM: 'open', 'in-progress', 'pending', 'closed', 'on-hold')
+├── assigned_engineer_id (UUID, nullable, FK to users.id)
+├── category (VARCHAR)
+├── created_at (TIMESTAMP)
+├── updated_at (TIMESTAMP)
+├── closed_at (TIMESTAMP, nullable)
+├── attachments (JSON array)
+└── custom_fields (JSON)
+
+TABLE: ticket_comments
+├── id (UUID, primary key)
+├── ticket_id (UUID, FK to tickets.id)
+├── user_id (UUID, FK to users.id)
+├── comment_text (TEXT)
+├── attachments (JSON array, nullable)
+├── created_at (TIMESTAMP)
+├── updated_at (TIMESTAMP)
+├── edited_by (UUID, nullable)
+└── is_internal (BOOLEAN, default false)
+
+TABLE: quotations
+├── id (UUID, primary key)
+├── ticket_id (UUID, FK to tickets.id)
+├── engineer_id (UUID, FK to users.id)
+├── amount (DECIMAL)
+├── currency (VARCHAR, default 'USD')
+├── description (TEXT)
+├── timeline_days (INTEGER)
+├── scope_of_work (TEXT)
+├── terms_conditions (TEXT, nullable)
+├── status (ENUM: 'pending', 'approved', 'rejected', 'expired')
+├── created_at (TIMESTAMP)
+├── expires_at (TIMESTAMP)
+├── approved_at (TIMESTAMP, nullable)
+├── approved_by (UUID, nullable, FK to users.id)
+├── rejection_reason (TEXT, nullable)
+└── notes (TEXT, nullable)
+
+TABLE: messages
+├── id (UUID, primary key)
+├── sender_id (UUID, FK to users.id)
+├── recipient_id (UUID, FK to users.id)
+├── subject (VARCHAR, nullable)
+├── message_text (TEXT)
+├── attachments (JSON array, nullable)
+├── created_at (TIMESTAMP)
+├── read_at (TIMESTAMP, nullable)
+├── deleted_by_sender (BOOLEAN, default false)
+├── deleted_by_recipient (BOOLEAN, default false)
+└── conversation_id (VARCHAR) - groups related messages
+
+TABLE: news
+├── id (UUID, primary key)
+├── author_id (UUID, FK to users.id - admin)
+├── title (VARCHAR)
+├── excerpt (TEXT)
+├── content (TEXT)
+├── category (ENUM: 'company', 'industry', 'technology', 'update', 'announcement')
+├── news_image (TEXT, nullable - base64 or URL)
+├── status (ENUM: 'draft', 'published', 'archived')
+├── created_at (TIMESTAMP)
+├── published_at (TIMESTAMP, nullable)
+├── updated_at (TIMESTAMP)
+├── views_count (INTEGER, default 0)
+└── featured (BOOLEAN, default false)
+
+TABLE: invoices
+├── id (UUID, primary key)
+├── invoice_number (VARCHAR, unique)
+├── client_id (UUID, FK to users.id)
+├── amount (DECIMAL)
+├── currency (VARCHAR, default 'USD')
+├── issue_date (DATE)
+├── due_date (DATE)
+├── status (ENUM: 'draft', 'sent', 'paid', 'overdue', 'cancelled')
+├── items (JSON array with line items)
+├── notes (TEXT, nullable)
+├── created_at (TIMESTAMP)
+├── updated_at (TIMESTAMP)
+├── paid_at (TIMESTAMP, nullable)
+└── payment_method (VARCHAR, nullable)
+
+TABLE: payments
+├── id (UUID, primary key)
+├── invoice_id (UUID, FK to invoices.id, nullable)
+├── client_id (UUID, FK to users.id)
+├── amount (DECIMAL)
+├── currency (VARCHAR)
+├── payment_date (DATE)
+├── payment_method (VARCHAR)
+├── status (ENUM: 'pending', 'successful', 'failed', 'refunded')
+├── transaction_id (VARCHAR, nullable)
+├── created_at (TIMESTAMP)
+└── notes (TEXT, nullable)
+
+TABLE: company_users
+├── id (UUID, primary key)
+├── company_id (UUID, FK to client_profiles.id)
+├── user_id (UUID, FK to users.id)
+├── role (ENUM: 'admin', 'manager', 'coordinator', 'viewer')
+├── permissions (JSON array)
+├── added_date (TIMESTAMP)
+├── added_by (UUID, FK to users.id)
+└── is_active (BOOLEAN, default true)
+
+TABLE: activity_logs
+├── id (UUID, primary key)
+├── user_id (UUID, FK to users.id)
+├── action (VARCHAR)
+├── resource_type (VARCHAR)
+├── resource_id (VARCHAR)
+├── changes (JSON)
+├── ip_address (VARCHAR)
+├── created_at (TIMESTAMP)
+└── details (JSON, nullable)
+
+TABLE: profile_views
+├── id (UUID, primary key)
+├── profile_id (UUID, FK to users.id)
+├── viewed_by (UUID, FK to users.id)
+├── view_date (TIMESTAMP)
+└── referrer (VARCHAR, nullable)
+
+═══════════════════════════════════════════════════════════════════════════════
+8. AUTHENTICATION & SECURITY
+═══════════════════════════════════════════════════════════════════════════════
+
+AUTHENTICATION FLOW:
+
+1. PUBLIC USER (No Login)
+   ├── Access: / (homepage)
+   ├── Access: /about, /services, /why-desknet
+   ├── Access: /find-engineers (view only)
+   ├── Access: /jobs (view only)
+   ├── Access: /profile/[id] (view only)
+   └── Links to: /login, /register, /register-client
+
+2. ENGINEER LOGIN
+   ├── URL: /login → Select "Engineer"
+   ├── Form: Email + Password
+   ├── Validation:
+   │   ├── Check users table
+   │   ├── Compare password with bcrypt hash
+   │   └── Verify is_active = true
+   ├── On success:
+   │   ├── Create session token (JWT or custom)
+   │   ├── Set localStorage['currentUser']
+   │   ├── Set localStorage['token']
+   │   ├── Set HTTP-only cookie (production)
+   │   └── Redirect to /app/dashboard
+   └── Redirects: /app/*
+       ├── /app/dashboard
+       ├── /app/profile
+       ├── /app/jobs
+       └── /app/messages
+
+3. CLIENT LOGIN
+   ├── URL: /login → Select "Client"
+   ├── Form: Email + Password
+   ├── Validation:
+   │   ├── Check users table
+   │   ├── Check client_profiles table
+   │   ├── Compare password with bcrypt hash
+   │   └── Verify is_active = true
+   ├── On success:
+   │   ├── Create session token
+   │   ├── Set localStorage['currentUser']
+   │   ├── Set localStorage['token']
+   │   └── Redirect to /client/dashboard
+   └── Redirects: /client/*
+       ├── /client/dashboard
+       ├── /client/my-tickets
+       ├── /client/opportunities
+       └── /client/messages
+
+4. ADMIN LOGIN
+   ├── URL: /login → Select "Admin"
+   ├── Form: Password only
+   ├── Validation:
+   │   └── Check password === 'desknet2026'
+   ├── On success:
+   │   ├── Create session with role: 'admin'
+   │   ├── Set localStorage['currentUser'] = { role: 'admin', ... }
+   │   ├── Set localStorage['token']
+   │   └── Redirect to /admin/dashboard
+   └── Redirects: /admin/*
+       ├── /admin/dashboard
+       ├── /admin/engineers
+       ├── /admin/post-job
+       └── /admin/settings
+
+ROUTE PROTECTION:
+
+Engineer Routes (/app/*)
+├── Check localStorage['currentUser']
+├── Check currentUser.role === 'engineer'
+├── Check token validity
+└── Redirect to /login if not authenticated
+
+Client Routes (/client/*)
+├── Check localStorage['currentUser']
+├── Check currentUser.role === 'client'
+├── Check token validity
+└── Redirect to /login if not authenticated
+
+Admin Routes (/admin/*)
+├── Check localStorage['currentUser']
+├── Check currentUser.role === 'admin'
+├── Check token validity
+├── Special: No password re-entry needed (stored in session)
+└── Redirect to /login if not authenticated
+
+PASSWORD SECURITY:
+
+Registration:
+  ├── Require password ≥ 8 characters
+  ├── Require uppercase letter
+  ├── Require lowercase letter
+  ├── Require number
+  ├── Require special character
+  ├── Hash with bcrypt (cost: 10)
+  ├── Store in database (never plain text)
+  └── Never transmit plain text
+
+Login:
+  ├── Receive plain password from form
+  ├── Query user by email
+  ├── Use bcrypt.compare() to verify
+  ├── Never log passwords
+  ├── Rate limit (5 attempts per 15 minutes)
+  └── Lock account after 10 failed attempts
+
+SESSION MANAGEMENT:
+
+Development (Current):
+  ├── localStorage['currentUser'] = user object
+  ├── localStorage['token'] = auth token
+  ├── Persists across page refreshes
+  └── Can be cleared manually
+
+Production (Recommended):
+  ├── Generate JWT or session token
+  ├── Store in HTTP-only cookie
+  ├── Set SameSite=Strict
+  ├── Set Secure flag (HTTPS only)
+  ├── Session expires after 1 hour
+  ├── Refresh token expires after 7 days
+  ├── Implement CSRF protection
+  └── Store session data server-side
+
+LOGOUT:
+
+Engineer/Client Logout:
+  ├── Clear localStorage['currentUser']
+  ├── Clear localStorage['token']
+  ├── Clear cookies (production)
+  ├── Invalidate session token (server-side)
+  ├── Redirect to /
+  └── Clear any cached data
+
+Admin Logout:
+  ├── Clear localStorage['currentUser']
+  ├── Clear localStorage['token']
+  ├── Redirect to /
+  └── Require password re-entry for next login
+
+PRODUCTION SECURITY REQUIREMENTS:
+
+Must Implement:
+  ├── HTTPS/TLS encryption
+  ├── Secure password reset flow
+  ├── Email verification
+  ├── Two-factor authentication (2FA)
+  ├── Rate limiting on auth endpoints
+  ├── Account lockout after failed attempts
+  ├── Audit logging of auth events
+  ├── CORS configuration
+  ├── CSRF protection
+  ├── SQL injection prevention (parameterized queries)
+  ├── XSS protection (CSP headers)
+  ├── Data encryption at rest
+  ├── Regular security audits
+  ├── Bug bounty program
+  └── Privacy policy & terms of service
+
+═══════════════════════════════════════════════════════════════════════════════
+9. MULTILINGUAL SYSTEM (i18n)
+═══════════════════════════════════════════════════════════════════════════════
+
+SUPPORTED LANGUAGES:
+  1. English (en) - Default
+  2. Russian (ru)
+  3. Uzbek (uz)
+
+TRANSLATION FILES:
+  ├── /lib/translations.ts - Main translation file
+  ├── /lib/engine-portal-translations.ts - Engineer portal specific
+  ├── /lib/portal-translations.ts - Client portal specific
+  └── /lib/language-context.tsx - Global language context
+
+IMPLEMENTATION:
+
+Global Context (lib/language-context.tsx):
+  ├── useLanguage() hook
+  ├── getCurrentLanguage()
+  ├── setLanguage(language)
+  ├── Saves to localStorage['language']
+  ├── Emits language change event
+  ├── Updates HTML lang attribute
+  └── Triggers component re-renders
+
+Usage in Components:
+  ```typescript
+  const { t, language } = useLanguage()
+  const text = t('nav.dashboard')
+  ```
+
+Language Selectors:
+  ├── components/language-menu.tsx
+  │   ├── Dropdown with flag emojis
+  │   ├── Shows currently selected language
+  │   ├── Updates all pages in real-time
+  │   └── Used in: public navbar, admin navbar, auth navbar
+  └── components/language-selector-sidebar.tsx
+      ├── Visible language buttons
+      ├── Used in: client sidebar, engineer sidebar
+      └── Real-time updates
+
+Translation Keys:
+  ├── nav.* - Navigation items
+  │   ├── nav.home
+  │   ├── nav.about
+  │   ├── nav.services
+  │   ├── nav.findEngineers
+  │   ├── nav.jobs
+  │   ├── nav.login
+  │   └── nav.register
+  ├── common.* - Common words
+  │   ├── common.loading
+  │   ├── common.error
+  │   ├── common.success
+  │   ├── common.confirm
+  │   ├── common.cancel
+  │   ├── common.save
+  │   └── common.language
+  ├── auth.* - Authentication
+  │   ├── auth.email
+  │   ├── auth.password
+  │   ├── auth.login
+  │   ├── auth.register
+  │   ├── auth.createAccount
+  │   └── auth.forgotPassword
+  └── portal.* - Portal specific
+      ├── portal.engineerPortal
+      ├── portal.clientPortal
+      ├── portal.adminPortal
+      ├── portal.dashboard
+      ├── portal.myProfile
+      └── portal.settings
+
+PERSISTENCE:
+  ├── Language choice saved to localStorage['language']
+  ├── Persists across page refreshes
+  ├── Survives browser close/restart
+  ├── Can be cleared manually
+  └── Defaults to 'en' if not set
+
+REAL-TIME SWITCHING:
+  ├── User selects new language
+  ├── setLanguage() updates context
+  ├── All components re-render with new translations
+  ├── No page reload needed
+  ├── All portals update simultaneously
+  └── HTML lang attribute updates
+
+═══════════════════════════════════════════════════════════════════════════════
+10. API ENDPOINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+BASE URL: /api
+
+AUTHENTICATION ENDPOINTS:
+
+POST /api/auth/register
+├── Body: { email, password, firstName, lastName, role, ... }
+├── Returns: { userId, token, user }
+└── Error: { error, message }
+
+POST /api/auth/login
+├── Body: { email, password }
+├── Returns: { token, user }
+└── Error: { error, message }
+
+POST /api/auth/login-client
+├── Body: { email, password }
+├── Returns: { token, user, company }
+└── Error: { error, message }
+
+POST /api/auth/register-client
+├── Body: { email, password, companyName, ... }
+├── Returns: { userId, token, user, company }
+└── Error: { error, message }
+
+GET /api/auth/me
+├── Returns: { user, company (if client) }
+└── Requires: Authorization header
+
+POST /api/auth/logout
+├── Returns: { success: true }
+└── Requires: Authorization header
+
+ENGINEER ENDPOINTS:
+
+GET /api/engineers
+├── Query: { skip, take, search, skills, country, ... }
+├── Returns: { engineers: [], total, pages }
+└── Public access
+
+GET /api/engineers/[id]
+├── Returns: { engineer, profileViews, ratings }
+└── Public access
+
+PUT /api/engineers/[id]
+├── Body: { firstName, lastName, skills, ... }
+├── Returns: { engineer }
+└── Requires: Engineer auth, self or admin
+
+DELETE /api/engineers/[id]
+├── Returns: { success: true }
+└── Requires: Admin auth
+
+GET /api/profile/setup
+├── Returns: { profile, completedPercentage }
+└── Requires: Engineer auth
+
+POST /api/profile/setup
+├── Body: { title, skills, experience, ... }
+├── Returns: { profile }
+└── Requires: Engineer auth
+
+GET /api/profile/views
+├── Returns: { views: [] }
+└── Requires: Engineer auth
+
+JOB ENDPOINTS:
+
+GET /api/jobs
+├── Query: { skip, take, search, skills, ... }
+├── Returns: { jobs: [], total, pages }
+└── Public access
+
+GET /api/jobs/[id]
+├── Returns: { job, applications: [] (if owner) }
+└── Public access
+
+POST /api/jobs
+├── Body: { title, description, skills, budget, ... }
+├── Returns: { job }
+└── Requires: Admin or client auth
+
+PUT /api/jobs/[id]
+├── Body: { title, description, ... }
+├── Returns: { job }
+└── Requires: Admin or job owner auth
+
+DELETE /api/jobs/[id]
+├── Returns: { success: true }
+└── Requires: Admin auth
+
+TICKET ENDPOINTS:
+
+GET /api/admin/tickets
+├── Query: { skip, take, status, priority, ... }
+├── Returns: { tickets: [], total }
+└── Requires: Admin auth
+
+POST /api/admin/tickets
+├── Body: { title, description, type, ... }
+├── Returns: { ticket }
+└── Requires: Admin auth
+
+MESSAGE ENDPOINTS:
+
+GET /api/messages
+├── Query: { conversationId, skip, take }
+├── Returns: { messages: [] }
+└── Requires: Auth
+
+POST /api/messages
+├── Body: { recipientId, messageText, ... }
+├── Returns: { message }
+└── Requires: Auth
+
+GET /api/messages/conversations
+├── Returns: { conversations: [] }
+└── Requires: Auth
+
+CLIENT ENDPOINTS:
+
+GET /api/client/jobs
+├── Query: { skip, take, status, ... }
+├── Returns: { jobs: [], total }
+└── Requires: Client auth
+
+POST /api/client/jobs
+├── Body: { title, description, type, ... }
+├── Returns: { job }
+└── Requires: Client auth
+
+GET /api/client/profile
+├── Returns: { company, billing, contact }
+└── Requires: Client auth
+
+POST /api/client/profile
+├── Body: { companyName, industry, ... }
+├── Returns: { company }
+└── Requires: Client auth
+
+GET /api/client/team
+├── Returns: { users: [], roles: [] }
+└── Requires: Client auth
+
+GET /api/client/users
+├── Returns: { users: [] }
+└── Requires: Client auth
+
+POST /api/client/users
+├── Body: { email, role, name, ... }
+├── Returns: { user }
+└── Requires: Client admin
+
+GET /api/client/activity-logs
+├── Query: { skip, take, userId, ... }
+├── Returns: { logs: [], total }
+└── Requires: Client auth
+
+BILLING ENDPOINTS:
+
+GET /api/billing
+├── Query: { skip, take, status, ... }
+├── Returns: { invoices: [], total, stats }
+└── Requires: Admin or client auth
+
+POST /api/billing
+├── Body: { clientId, items: [], ... }
+├── Returns: { invoice }
+└── Requires: Admin auth
+
+ADMIN ENDPOINTS:
+
+GET /api/admin/customers
+├── Query: { skip, take, search, ... }
+├── Returns: { customers: [], total }
+└── Requires: Admin auth
+
+GET /api/admin/client-jobs
+├── Query: { skip, take, clientId, ... }
+├── Returns: { jobs: [], total }
+└── Requires: Admin auth
+
+═══════════════════════════════════════════════════════════════════════════════
+11. COMPONENT STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+PUBLIC COMPONENTS:
+├── public-navbar.tsx
+│   ├── Logo/brand
+│   ├── Navigation links
+│   ├── CTA buttons
+│   ├── Language selector
+│   └── Mobile menu
+├── footer.tsx
+│   ├── Navigation links
+│   ├── Social media
+│   ├── Newsletter signup
+│   ├── Language selector
+│   └── Copyright
+├── homepage-content.tsx
+│   ├── Hero section
+│   ├── Stats section
+│   ├── Services section
+│   ├── Testimonials
+│   └── CTA sections
+├── video-hero-section.tsx
+│   ├── Video background
+│   ├── Overlay content
+│   ├── CTA buttons
+│   └── Animations
+├── animated-stats-section.tsx
+│   ├── Counter animations
+│   ├── Stat cards
+│   └── Visual effects
+└── particle-field.tsx
+    └── 3D particle animation
+
+ENGINEER PORTAL COMPONENTS:
+├── engineer-sidebar.tsx
+│   ├── Navigation menu
+│   ├── Language selector
+│   ├── Logout button
+│   └── User profile link
+├── engineer-layout.tsx
+│   ├── Sidebar layout
+│   ├── Content area
+│   ├── Header
+│   └── Auth protection
+├── auth-navbar.tsx
+│   ├── Logo
+│   ├── Navigation
+│   ├── Profile dropdown
+│   └── Language selector
+└── require-profile-setup.tsx
+    └── Middleware component
+
+CLIENT PORTAL COMPONENTS:
+├── client-sidebar.tsx
+│   ├── Navigation menu
+│   ├── Language selector
+│   ├── Logout button
+│   └── Company info
+├── client-navbar.tsx
+│   ├── Logo
+│   ├── Navigation
+│   ├── Profile dropdown
+│   └── Language selector
+└── subpage-layout.tsx
+    └── Layout wrapper
+
+ADMIN COMPONENTS:
+├── admin-navbar.tsx
+│   ├── Logo
+│   ├── Navigation
+│   ├── Admin label
+│   ├── Logout button
+│   └── Language selector
+├── admin-sidebar.tsx
+│   ├── Full navigation menu
+│   ├── Management sections
+│   ├── Language selector
+│   └── Logout button
+├── custom-cursor.tsx
+│   └── Custom cursor animation
+└── validation-error.tsx
+    └── Error display
+
+MESSAGING COMPONENTS:
+├── messaging-system.tsx
+│   ├── Message list
+│   ├── Message thread
+│   └── Input area
+├── messaging-hub.tsx
+│   ├── Conversation management
+│   ├── Message interface
+│   └── Real-time updates
+└── profile-menu.tsx
+    └── User profile dropdown
+
+UTILITIES & HELPERS:
+├── lib/translations.ts
+├── lib/engineer-portal-translations.ts
+├── lib/portal-translations.ts
+├── lib/language-context.tsx
+├── lib/countries-cities.ts
+├── lib/auth-utils.ts
+├── lib/db-utils.ts
+├── lib/db.ts
+├── components/language-menu.tsx
+├── components/language-selector-sidebar.tsx
+├── components/country-city-selector.tsx
+└── components/require-profile-setup.tsx
+
+SPECIALIZED COMPONENTS:
+├── resume-import.tsx - Resume parsing
+├── skills-selector.tsx - Multi-select skills
+├── job-management.tsx - Job CRUD operations
+├── platform-showcase.tsx - Feature showcase
+├── enhanced-engineer-card.tsx - Engineer display card
+├── globe-3d.tsx - 3D globe visualization
+├── network-visualization.tsx - Network diagram
+├── tech-background-3d.tsx - 3D background
+└── particle-field.tsx - Particle effects
+
+═══════════════════════════════════════════════════════════════════════════════
+END OF SPECIFICATION
+═══════════════════════════════════════════════════════════════════════════════
+
+This specification covers the complete DeskNet platform with:
+  • Main public website
+  • Engineer portal (dashboard and profile management)
+  • Client portal (comprehensive business management)
+  • Admin dashboard (platform administration)
+  • Multilingual support (English, Russian, Uzbek)
+  • Complete authentication system
+  • Database schema and design
+  • API endpoints documentation
+  • Component architecture
+
+Total Pages: 90+
+Total Routes: 150+
+Total Components: 50+
+Supported Languages: 3
+User Roles: 4 (public, engineer, client, admin)
+
+═══════════════════════════════════════════════════════════════════════════════

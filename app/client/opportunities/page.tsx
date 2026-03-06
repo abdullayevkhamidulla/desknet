@@ -1,0 +1,186 @@
+'use client'
+
+import React, { useEffect, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import Link from 'next/link'
+import {
+  Briefcase,
+  Truck,
+  FolderKanban,
+  FileSignature,
+  UserCog,
+  ServerCog,
+  BarChart3,
+  Handshake,
+  ArrowRight,
+} from 'lucide-react'
+import { useLanguage } from '@/lib/language-context'
+import { portalTranslations } from '@/lib/portal-translations'
+
+interface ClientUser {
+  id: string
+  email: string
+  firstName: string
+  lastName: string
+  companyName: string
+  role: 'client'
+}
+
+export default function OpportunitiesPage() {
+  const { language } = useLanguage()
+  const t = (key: string) => {
+    const keys = key.split('.')
+    let value: any = portalTranslations[language as keyof typeof portalTranslations]
+    for (const k of keys) {
+      value = value?.[k as any]
+    }
+    return value || key
+  }
+
+  const SECTIONS = [
+      {
+        href: '/client/opportunities/dispatch',
+        icon: Truck,
+        label: t('submenus.dispatchOnDemand'),
+        description: t('submenus.dispatchOnDemandDesc'),
+        color: 'teal',
+        badge: '3',
+      },
+      {
+        href: '/client/opportunities/project',
+        icon: FolderKanban,
+        label: t('submenus.projectBasedRequests'),
+        description: t('submenus.projectBasedDesc'),
+        color: 'blue',
+        badge: null,
+      },
+      {
+        href: '/client/opportunities/contract',
+        icon: FileSignature,
+        label: t('submenus.contractBasedEngagements'),
+        description: t('submenus.contractBasedDesc'),
+        color: 'indigo',
+        badge: '1',
+      },
+      {
+        href: '/client/opportunities/fte',
+        icon: UserCog,
+        label: t('submenus.fteRequests'),
+        description: t('submenus.fteDesc'),
+        color: 'emerald',
+        badge: null,
+      },
+      {
+        href: '/client/opportunities/msp',
+        icon: ServerCog,
+        label: t('submenus.mspRequests'),
+        description: t('submenus.mspDesc'),
+        color: 'amber',
+        badge: null,
+      },
+      {
+        href: '/client/opportunities/status',
+        icon: BarChart3,
+        label: t('submenus.opportunityStatusTracking'),
+        description: t('submenus.statusDesc'),
+        color: 'cyan',
+        badge: '5',
+      },
+      {
+        href: '/client/opportunities/commercial',
+        icon: Handshake,
+        label: t('submenus.commercialDiscussions'),
+        description: t('submenus.commercialDesc'),
+        color: 'rose',
+        badge: '2',
+      },
+  ]
+
+  const colorMap: Record<string, { bg: string; icon: string; border: string }> = {
+    teal:    { bg: 'bg-teal-50',    icon: 'text-teal-600',    border: 'hover:border-teal-300' },
+    blue:    { bg: 'bg-blue-50',    icon: 'text-blue-600',    border: 'hover:border-blue-300' },
+    indigo:  { bg: 'bg-indigo-50',  icon: 'text-indigo-600',  border: 'hover:border-indigo-300' },
+    emerald: { bg: 'bg-emerald-50', icon: 'text-emerald-600', border: 'hover:border-emerald-300' },
+    amber:   { bg: 'bg-amber-50',   icon: 'text-amber-600',   border: 'hover:border-amber-300' },
+    cyan:    { bg: 'bg-cyan-50',    icon: 'text-cyan-600',    border: 'hover:border-cyan-300' },
+    rose:    { bg: 'bg-rose-50',    icon: 'text-rose-600',    border: 'hover:border-rose-300' },
+  }
+
+  const [client, setClient] = useState<ClientUser | null>(null)
+  const [loading, setLoading] = useState(true)
+  const router = useRouter()
+
+  useEffect(() => {
+    const userData = localStorage.getItem('currentUser')
+    if (!userData) { router.push('/login'); return }
+    const user = JSON.parse(userData)
+    if (user.role !== 'client') { router.push('/login'); return }
+    setClient(user)
+    setLoading(false)
+  }, [router])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-teal-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-gray-500">{t('loading')}...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (!client) return null
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <div className="max-w-5xl mx-auto px-6 py-8">
+        {/* Header */}
+        <div className="mb-8">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center">
+              <Briefcase size={20} className="text-white" />
+            </div>
+            <div>
+              <h1 className="text-2xl font-bold text-gray-900">{t('nav.opportunities')}</h1>
+              <p className="text-sm text-gray-500">{t('submenus.submitAndManage')}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {SECTIONS.map((section) => {
+            const Icon = section.icon
+            const colors = colorMap[section.color]
+            return (
+              <Link
+                key={section.href}
+                href={section.href}
+                className={`group relative flex items-start gap-4 p-5 bg-white border border-gray-200 rounded-xl ${colors.border} hover:shadow-lg transition-all duration-200`}
+              >
+                <div className={`w-12 h-12 rounded-xl ${colors.bg} flex items-center justify-center flex-shrink-0`}>
+                  <Icon size={22} className={colors.icon} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-gray-900 group-hover:text-teal-700 transition-colors">
+                      {section.label}
+                    </h3>
+                    {section.badge && (
+                      <span className="px-1.5 py-0.5 bg-teal-600 text-white text-[10px] font-bold rounded-full leading-none">
+                        {section.badge}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs text-gray-500 mt-1 leading-relaxed">{section.description}</p>
+                </div>
+                <ArrowRight size={16} className="text-gray-300 group-hover:text-teal-500 group-hover:translate-x-0.5 mt-1 flex-shrink-0 transition-all" />
+              </Link>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
